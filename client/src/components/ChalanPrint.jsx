@@ -1,0 +1,158 @@
+import Logo from "../img/Logo.png";
+
+function ChalanPrint({
+  ref,
+  challanNo,
+  receivedDate,
+  partyName,
+  data,
+  totalThan,
+  totalGrey,
+  totalFinish,
+  chalanComments,
+}) {
+  // Function to render a single copy
+  const renderCopy = (copyType) => (
+    <div className="border p-4 mb-4">
+      {/* Header */}
+      <div className="flex flex-row items-start justify-between p-4">
+        <div className="flex flex-row item-center justify-start space-x-2">
+          <img className="w-18 h-18 mt-2" src={Logo} alt="HCML" />
+          <div className="text-center pb-4 flex flex-col items-start justify-start">
+            <h1 className="text-xl font-bold">হারুন কম্পোজিট মিলস লিমিটেড</h1>
+            <p>গোলাকান্দাইল, ভুলতা, রূপগঞ্জ, নারায়ণগঞ্জ</p>
+            <p className="text-xs">
+              harun.composite@gmail.com | hcml.factory@gmail.com
+            </p>
+            <p className="text-xs">01329755381, 01329755382, 01329755383</p>
+          </div>
+        </div>
+        <div className="flex flex-row items-center justify-center space-x-2">
+          <h2>ডেলিভারি চালান পত্র</h2>
+          <h2 className="py-2 px-8 border-2 rounded-md">{copyType}</h2>
+        </div>
+        <div className="flex flex-col justify-center items-start text-sm font-semibold space-y-2">
+          <p className="border-b-4 border-double">
+            চালান নং: <span className="font-bold">{challanNo}</span>
+          </p>
+          <p className="border-b-4 border-double">
+            তারিখঃ <span className="font-bold">{receivedDate}</span>
+          </p>
+        </div>
+      </div>
+
+      {/* Buyer Info */}
+      <div className="flex flex-col mt-4">
+        <div>
+          <p className="border border-b-0 border-black px-2 py-1">
+            <strong>নাম:</strong> {partyName}
+          </p>
+          <p className="border border-black px-2 py-1">
+            <strong>ঠিকানা:</strong>
+          </p>
+        </div>
+      </div>
+
+      {/* Table */}
+      <div className="mt-1 overflow-x-auto">
+        <table className="table-auto w-full border border-black text-center text-xs">
+          <thead>
+            <tr className="bg-gray-200">
+              <th className="border border-black">ক্রমিক</th>
+              <th className="border border-black">চালান তারিখ</th>
+              <th className="border border-black">লট নাম্বার</th>
+              <th className="border border-black">কাপড়ের ধরন</th>
+              <th className="border border-black">কোয়ালিটি</th>
+              <th className="border border-black">থান</th>
+              <th className="border border-black">গ্রে পরিমাণ</th>
+              <th className="border border-black">ফিনিশিং পরিমাণ</th>
+              <th className="border border-black">প্যাকিং লিস্ট</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((item, idx) => (
+              <tr key={idx}>
+                <td className="border border-black">{item.serial}</td>
+                <td className="border border-black">{item.date}</td>
+                <td className="border border-black">{item.lot}</td>
+                <td className="border border-black">{item.type}</td>
+                <td className="border border-black">{item.quality}</td>
+                <td className="border border-black">{item.than}</td>
+                <td className="border border-black">{item.greyQty}</td>
+                <td className="border border-black">{item.finishQty}</td>
+                <td className="border border-black">{item.packing}</td>
+              </tr>
+            ))}
+            <tr className="font-bold">
+              <td className="border border-black text-right" colSpan="5">
+                মোট
+              </td>
+              <td className="border border-black">{totalThan}</td>
+              <td className="border border-black">{totalGrey}</td>
+              <td className="border border-black">{totalFinish}</td>
+              <td className="border border-black"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div className="flex flex-col space-y-2 mt-4">
+        <div className="flex flex-row items-start justify-between">
+          <label className="text-xs" htmlFor={`comnt-${copyType}`}>
+            মন্তব্য:
+          </label>
+          <textarea
+            id={`comnt-${copyType}`}
+            name="w3review"
+            rows="4"
+            cols="160"
+            className="px-2 text-xs"
+            value={chalanComments}
+          ></textarea>
+        </div>
+        <ul className="list-disc pl-4 text-xs">
+          <li>
+            ফিনিশিং ডিপার্টমেন্টের পরিমাপ, ফোল্ডিং/ডেলিভারি ডিপার্টমেন্ট, মজুদ
+            বিভাগ কর্তৃক নিশ্চিত করতে হবে।
+          </li>
+          <li>
+            ফিনিশিং ডিপার্টমেন্ট কর্তৃক অ্যাসাইন করা চালান ছাড়া ফোল্ডিং
+            ডিপার্টমেন্ট চালান গ্রহণ করবেন না।
+          </li>
+          <li>
+            গ্রাহকের প্রতিনিধির স্বাক্ষর ব্যতীত চালান প্রদান করলে প্রতিষ্ঠানের
+            কোন দায়ভার থাকবে না।
+          </li>
+        </ul>
+      </div>
+
+      {/* Signatures */}
+      <div className="grid grid-cols-2 gap-6 mt-6 text-xs">
+        <div>
+          <p className="font-bold">Delivered By:</p>
+          <p>নাম: </p>
+          <p>তারিখ: </p>
+          <p>স্বাক্ষর: __________________</p>
+        </div>
+        <div>
+          <p className="font-bold">Received By:</p>
+          <p>নাম:</p>
+          <p>তারিখ:</p>
+          <p>স্বাক্ষর: __________________</p>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div ref={ref} className="p-4">
+      {renderCopy("Office Copy")}
+      <div style={{ pageBreakAfter: "always" }}></div>
+      {renderCopy("Factory Copy")}
+      <div style={{ pageBreakAfter: "always" }}></div>
+      {renderCopy("Customer Copy")}
+    </div>
+  );
+}
+
+export default ChalanPrint;
