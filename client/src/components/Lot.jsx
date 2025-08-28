@@ -30,7 +30,11 @@ const Lot = () => {
   }
 
   // Summary calculations
-  const totalThans = lot.thans.length ? lot.thans.length : lot.totalThan;
+
+  const totalThans = lot.thans?.length
+    ? lot.thans.filter((than) => than.greigeYrd !== "PT").length
+    : lot.totalThan;
+
   const totalGreigeYards = lot.thans.length
     ? lot.thans.reduce((sum, than) => sum + (Number(than.greigeYrd) || 0), 0)
     : lot.totalGriege;

@@ -215,6 +215,10 @@ function MasterProfile() {
                       (sum, than) => sum + (Number(than.greigeYrd) || 0),
                       0
                     );
+                const totalThans = lot.thans?.length
+                  ? lot.thans.filter((than) => than.greigeYrd !== "PT").length
+                  : lot.totalThan;
+
                 const lotFinishing = lot.thans.reduce(
                   (sum, than) => sum + (Number(than.finishingYrd) || 0),
                   0
@@ -234,7 +238,7 @@ function MasterProfile() {
                       {lot.partyName}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-500">
-                      {lot.totalThan}
+                      {totalThans}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-500">
                       {lotGreige}

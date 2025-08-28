@@ -148,7 +148,9 @@ const LotList = () => {
                 return isNaN(num) ? 0 : num;
               };
 
-              const totalThan = lot.totalThan || lot.thans?.length || 0;
+              const totalThans = lot.thans?.length
+                ? lot.thans.filter((than) => than.greigeYrd !== "PT").length
+                : lot.totalThan;
               const totalGriege =
                 lot.totalGriege ||
                 lot.thans?.reduce(
@@ -179,7 +181,7 @@ const LotList = () => {
                   <td className="px-4 py-2">{lot.partyName}</td>
                   <td className="px-4 py-2">{lot.fabricType}</td>
                   <td className="px-4 py-2">{lot.fabricQuality}</td>
-                  <td className="px-4 py-2">{totalThan}</td>
+                  <td className="px-4 py-2">{totalThans}</td>
                   <td className="px-4 py-2">{totalGriege}</td>
                   <td className="px-4 py-2">{deliveredThanCount}</td>
                   <td className="px-4 py-2">{deliveredGriege}</td>

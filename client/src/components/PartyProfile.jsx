@@ -581,9 +581,9 @@ function PartyProfile() {
             </thead>
             <tbody className="divide-y divide-gray-200">
               {filteredLots.map((lot, index) => {
-                const totalThan = lot.totalThan
-                  ? Number(lot.totalThan)
-                  : lot.thans.length;
+                const totalThans = lot.thans?.length
+                  ? lot.thans.filter((than) => than.greigeYrd !== "PT").length
+                  : lot.totalThan;
                 const totalGreige = lot.totalGriege
                   ? Number(lot.totalGriege)
                   : lot.thans.reduce(
@@ -607,7 +607,7 @@ function PartyProfile() {
                       {lot.DateofReceived}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-500">
-                      {totalThan}
+                      {totalThans}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-500">
                       {totalGreige}
